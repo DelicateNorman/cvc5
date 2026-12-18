@@ -1,0 +1,4 @@
+(declare-const x String)
+(assume @p1 (str.in_re x (re.+ (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+(assume @p2 (= (str.replace_all (str.replace_all (str.replace_all x "a" "01") "b" "00") "c" "10") (str.replace_all (str.replace_all (str.replace_all x "a" "100") "b" "0") "c" "01")))
+(step @p3 false :rule string_residual :premises (@p1 @p2) :args (x false))

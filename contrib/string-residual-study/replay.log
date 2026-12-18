@@ -1,0 +1,20 @@
+'cmd_step_string_periodic_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'cmd_step_string_residual_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'string_extensions_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS Cpc.Proofs.Rules.String_periodic
+PASS Cpc.Proofs.Rules.String_residual
+PASS Cpc.Proofs.RuleSupport.StringPeriodic
+PASS Cpc.Proofs.RuleSupport.StringResidualWords
+PASS Cpc.Proofs.RuleSupport.StringResidual.Regex
+PASS Cpc.Proofs.RuleSupport.StringResidual.Image
+PASS Cpc.Proofs.RuleSupport.StringResidual.Exclude
+PASS Cpc.Proofs.RuleSupport.StringResidual.Basic
+PASS Cpc.Proofs.RuleSupport.StringResidual.Move
+PASS Cpc.Proofs.RuleSupport.StringResidual.Runs
+PASS Cpc.Proofs.RuleSupport.StringResidual.Closed
+PASS Cpc.Proofs.RuleSupport.StringResidual.Border
+PASS Cpc.Proofs.RuleSupport.StringResidual.Deletion
+PASS Cpc.Proofs.RuleSupport.StringResidual.Accepted
+PASS Audit
+15/15 modules replayed from imports

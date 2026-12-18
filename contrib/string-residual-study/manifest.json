@@ -1,0 +1,43 @@
+{
+  "generated_files_compared": 992,
+  "edited": [
+    "Cpc/Proofs/Rules/String_periodic.lean",
+    "Cpc/Proofs/Rules/String_residual.lean"
+  ],
+  "new": [
+    "Cpc/Proofs/RuleSupport/StringPeriodic.lean",
+    "Cpc/Proofs/RuleSupport/StringResidual/Accepted.lean",
+    "Cpc/Proofs/RuleSupport/StringResidual/Basic.lean",
+    "Cpc/Proofs/RuleSupport/StringResidual/Border.lean",
+    "Cpc/Proofs/RuleSupport/StringResidual/Closed.lean",
+    "Cpc/Proofs/RuleSupport/StringResidual/Deletion.lean",
+    "Cpc/Proofs/RuleSupport/StringResidual/Exclude.lean",
+    "Cpc/Proofs/RuleSupport/StringResidual/Image.lean",
+    "Cpc/Proofs/RuleSupport/StringResidual/Move.lean",
+    "Cpc/Proofs/RuleSupport/StringResidual/Regex.lean",
+    "Cpc/Proofs/RuleSupport/StringResidual/Runs.lean",
+    "Cpc/Proofs/RuleSupport/StringResidualWords.lean"
+  ],
+  "hashes": {
+    "Cpc/Proofs/Rules/String_periodic.lean": "0df2c2cfa2e1c8a50addb22c68e3749ca71e377dd8668bcd0bfa3aa629cfb564",
+    "Cpc/Proofs/Rules/String_residual.lean": "49dbd9437c6f1f496de9200a3eb1a20c900a9a79cbf030f01b91c216218aac12",
+    "Cpc/Proofs/RuleSupport/StringPeriodic.lean": "255bb654479d36c100508c9d82fee9852b35893a0ee8ccd5295c8661569f6821",
+    "Cpc/Proofs/RuleSupport/StringResidual/Accepted.lean": "4055d0c29bdfad2f959af9cb192c89c3b1c20eb385004a02532b067c8f0a4b8f",
+    "Cpc/Proofs/RuleSupport/StringResidual/Basic.lean": "bd1bab4efbded50fadc41fb5eceb53a84a5c00123f5c20b0d1dbbd5afa98c193",
+    "Cpc/Proofs/RuleSupport/StringResidual/Border.lean": "18dac0d2969614d2b045fce15b7ef61eddfb2fcf466d5c1e7cde06d333e3662c",
+    "Cpc/Proofs/RuleSupport/StringResidual/Closed.lean": "0eb05760eacae10d2e8ed6225643797691dc028d0eb1c3f5fad8b97e5dc339da",
+    "Cpc/Proofs/RuleSupport/StringResidual/Deletion.lean": "6886816bb2f3017fbe10388953eedf62b30fec0721dad89ac2a4e9565f86365a",
+    "Cpc/Proofs/RuleSupport/StringResidual/Exclude.lean": "1de9ea951bb9b264942ca47d10945a93f82caf6a117edc1321b897ad4610c2b1",
+    "Cpc/Proofs/RuleSupport/StringResidual/Image.lean": "52473c3b8212303816b482655a58b6af00f980cdf0de99e3d469169d816c8e17",
+    "Cpc/Proofs/RuleSupport/StringResidual/Move.lean": "470159601acfeccb55e40c8151072b077a75a72a0888436de2be96eb731f0f85",
+    "Cpc/Proofs/RuleSupport/StringResidual/Regex.lean": "fe9ca083cffcaaaeb9e5b246282c82cd2fbdcfc30b77387d8d4fe0f65e4b05a0",
+    "Cpc/Proofs/RuleSupport/StringResidual/Runs.lean": "5be85d94afe80de1569e7e33e06f15c2ba79026526be8e0b8787478bb7e65d13",
+    "Cpc/Proofs/RuleSupport/StringResidualWords.lean": "3743b98bc85cbb866cd16f950f6031e8b781384267172ea60601065d729b41fa",
+    "Cpc/Logos.lean": "ccc6c7bd6ac0c9435b3a1cb52ec65efc47983f486f44ed327f40ec9b99f28f20",
+    "Cpc/Proofs/RuleLemmas.lean": "87b3427db46b66c23864202604ee9c83b99a70d65b3214b2bb1f848b0abdb7a3",
+    "Cpc/TranslationChecks.lean": "ca6407967afd18779e1d376ca7cc95f9183256982ec4ecec4861f920c8b85d0f",
+    "Cpc/CmdTranslation.lean": "9286822736ad067317eff28e96b6fd2225ebdf8dbd0167d2b743f304825354bb",
+    "install/defs/Cpc.cached.eo": "0cdddfb6d3ced868c3a4efd65b0336d9fc320fbf54da1b85bcab720fc0ca0252"
+  },
+  "statements_unchanged": true
+}

@@ -1,0 +1,7 @@
+(set-logic QF_S)
+(declare-const x String)
+(assert (str.in_re x (re.+ (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c")))))
+(assert (= (str.replace_all (str.replace_all (str.replace_all x "a" "01") "b" "00") "c" "1")
+           (str.replace_all (str.replace_all (str.replace_all x "a" "100") "b" "0") "c" "01")))
+(assert (= x "bc"))
+(check-sat)
