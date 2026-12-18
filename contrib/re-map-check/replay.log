@@ -1,0 +1,6 @@
+'cmd_step_re_map_conflict_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS Cpc.Proofs.Rules.Re_map_conflict
+PASS Cpc.Proofs.RuleSupport.ReMapConflict
+PASS Audit
+3/3 modules replayed from imports
