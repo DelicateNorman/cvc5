@@ -1,0 +1,221 @@
+; Experimental CPC side conditions for string_residual and string_periodic.
+; This checker works on the original terms, not the native transition cache.
+(include "../../rules/Strings.eo")
+
+; If generators commute with a literal w, all concatenations do too.
+(program $sr_period ((w String) (s String) (r RegLan) (rs RegLan :list))
+ :signature (RegLan String) Bool
+ (
+  (($sr_period (re.* r) w) ($sr_period r w))
+  (($sr_period (re.+ r) w) ($sr_period r w))
+  (($sr_period (re.union r rs) w)
+    (eo::and ($sr_period r w) ($sr_period rs w)))
+  (($sr_period (re.++ r rs) w)
+    (eo::and ($sr_period r w) ($sr_period rs w)))
+  (($sr_period re.none w) true)
+  (($sr_period (str.to_re s) w)
+    (eo::and (eo::is_str s) (eo::eq (eo::concat s w) (eo::concat w s))))
+ ))
+
+; All factors of a concatenation must be certified to commute with w.
+(program $sr_factors ((xs String :list) (x String) (w String) (cs Bool))
+ :signature (String String Bool) Bool
+ (
+  (($sr_factors "" w cs) true)
+  (($sr_factors (str.++ x xs) w cs)
+    (eo::and ($sr_factors x w cs) ($sr_factors xs w cs)))
+  (($sr_factors x w cs)
+    (eo::ite (eo::is_str x)
+      (eo::eq (eo::concat x w) (eo::concat w x))
+      (eo::not (eo::is_neg (eo::list_find and cs (= (str.++ x w) (str.++ w x)))))))
+ ))
+
+(define $sr_included ((s String) (t String) (w String) (cs Bool))
+  (eo::and ($sr_factors s w cs) ($sr_factors t w cs)
+           (eo::list_minclude str.++ t s)))
+
+(program $sr_cmp ((s String) (t String) (w String) (cs Bool :list))
+ :signature (Bool String) Bool
+ (
+  (($sr_cmp (and (not (= s t)) cs) w)
+    (eo::and ($sr_included s t w cs) ($sr_included t s w cs)))
+  (($sr_cmp (and (distinct s t) cs) w)
+    (eo::and ($sr_included s t w cs) ($sr_included t s w cs)))
+  (($sr_cmp (and (not (str.contains t s)) cs) w) ($sr_included s t w cs))
+  (($sr_cmp (and (not (str.prefixof s t)) cs) w) ($sr_included s t w cs))
+  (($sr_cmp (and (not (str.suffixof s t)) cs) w) ($sr_included s t w cs))
+ ))
+
+(declare-rule string_periodic ((ps Bool) (w String))
+  :premise-list ps and
+  :args (w)
+  :requires (((eo::is_str w) true) ((eo::eq w "") false) (($sr_cmp ps w) true))
+  :conclusion false)
+
+; Compositions of one-letter substitutions are monoid morphisms.
+; Return the image of a concrete block. Reject nonletters and symbolic maps.
+(program $sr_image ((x String) (s String) (c String) (u String) (v String))
+ :signature (String String String) String
+ (
+  (($sr_image x x c) c)
+  (($sr_image (str.replace_all s u v) x c)
+    (eo::requires (eo::len u) 1
+      (eo::requires (eo::is_str v) true
+        ($str_eval_replace_all ($sr_image s x c) u v))))
+ ))
+
+; If a nonempty pattern occurs, the first (and therefore also the
+; global) replacement introduces the literal replacement as a factor.
+(program $sr_introduces ((x String) (p String) (v String) (t String) (a String))
+ :signature (String String String String) Bool
+ (
+  (($sr_introduces x p (str.replace_all x p v) t)
+    (eo::and (eo::is_str p) (eo::not (eo::eq p "")) (eo::is_str v)
+             (eo::is_str t) (eo::is_neg (eo::find t v))))
+  (($sr_introduces x p (str.replace x p v) t)
+    (eo::and (eo::is_str p) (eo::not (eo::eq p "")) (eo::is_str v)
+             (eo::is_str t) (eo::is_neg (eo::find t v))))
+  (($sr_introduces x p a t) false)
+ ))
+
+; If x = u.s.v then h(x) contains h(s).
+(define $sr_excludes ((x String) (s String) (a String) (t String))
+  (eo::ite ($sr_introduces x s a t) true
+    (eo::and (eo::is_str s) (eo::is_str t)
+      (eo::is_neg (eo::find t ($sr_image a x s))))))
+
+; Write s = u.p.v at the first nonempty pattern p. After cancelling
+; v, deleting p yields a suffix iff u is a suffix of u.p. Thus u must
+; be a proper suffix of p (otherwise u already contained p). Construct
+; every prefix u.p for which the first p really occurs at position |u|.
+; Recurse on the flat literal: the tail is structurally smaller in Logos.
+(program $sr_borders ((s String) (p String) (i Int) (c String) (cs String :list))
+ :signature (String String Int String) Bool
+ (
+  (($sr_borders s p i "") false)
+  (($sr_borders s p i (str.++ c cs))
+    (eo::define ((u (eo::ite (eo::eq i (eo::len p)) ""
+        (eo::extract p i (eo::add (eo::len p) -1)))))
+    (eo::define ((pre (eo::concat u p)))
+    (eo::define ((rest ($sr_borders s p (eo::add i -1) cs)))
+      (eo::ite (eo::eq (eo::find pre p) (eo::len u))
+        (_ or (str.prefixof pre s) rest) rest)))))
+ ))
+
+(define $sr_delete ((s String) (p String) (f Bool))
+  (eo::and (eo::is_str p) (eo::gt (eo::len p) 0)
+    (eo::eq f (eo::list_singleton_elim or
+      ($sr_borders s p (eo::len p) ($str_to_flat_form p false))))))
+
+; Equalizers h(x)=g(x) over a nonempty sequence of blocks from a
+; finite union. Synthesize a residual cover from the first block.
+; A single-symbol run c^k is widened to c+, all other words stay exact.
+(define $sr_prefix ((a String) (b String))
+  (eo::and (eo::is_str a) (eo::is_str b) (eo::eq (eo::find b a) 0)))
+(define $sr_tail ((a String) (b String))
+  (eo::extract a (eo::len b) (eo::add (eo::len a) -1)))
+(define $sr_run ((u String) (c String))
+  (eo::and (eo::is_str u) (eo::eq ($str_eval_replace_all u c "") "")))
+(define $sr_seed_add ((u String) (rs RegLan))
+  (eo::define ((c (eo::extract u 0 0)))
+    (_ re.union (eo::ite ($sr_run u c) (re.+ (str.to_re c)) (str.to_re u)) rs)))
+(define $sr_seed ((u String) (v String) (rs RegLan))
+  (eo::ite (eo::and ($sr_prefix v u) (eo::gt (eo::len u) (eo::len v)))
+    ($sr_seed_add ($sr_tail u v) rs) rs))
+
+(program $sr_cover ((d RegLan :list) (x String) (a String) (b String) (y String))
+ :signature (RegLan String String String) RegLan
+ (
+  (($sr_cover re.none x a b) re.none)
+  (($sr_cover (re.union (str.to_re y) d) x a b)
+    ($sr_seed ($sr_image a x y) ($sr_image b x y) ($sr_cover d x a b)))
+ ))
+
+(program $sr_member ((r RegLan :list) (c String) (u String))
+ :signature (String RegLan) Bool
+ (
+  (($sr_member u re.none) false)
+  (($sr_member u (re.union (str.to_re c) r))
+    (eo::or (eo::eq u c) ($sr_member u r)))
+  (($sr_member u (re.union (re.+ (str.to_re c)) r))
+    (eo::or (eo::and (eo::not (eo::eq u "")) ($sr_run u c)) ($sr_member u r)))
+ ))
+
+; A step either mismatches irreversibly or ends in the advertised cover.
+; Equality (including two empty outputs) always fails this check.
+(define $sr_step ((u String) (v String) (l RegLan) (r RegLan))
+  (eo::and (eo::is_str u) (eo::is_str v) (eo::not (eo::eq u v))
+    (eo::ite ($sr_prefix v u) ($sr_member ($sr_tail u v) l)
+      (eo::ite ($sr_prefix u v) ($sr_member ($sr_tail v u) r) true))))
+
+; For c^n.u vs v, check 1..|v|. Beyond |v| we either disagree with v
+; or retain at least one c followed by u. In the latter case require u
+; to consist of c's, so the original c+ invariant is preserved.
+(program $sr_run_step ((c String) (s String) (u String) (v String) (l RegLan) (r RegLan)
+                       (d String) (ds String :list))
+ :signature (String String String String RegLan RegLan String) Bool
+ (
+  (($sr_run_step c s u v l r "")
+    (eo::or (eo::not ($sr_run v c)) ($sr_run u c)))
+  (($sr_run_step c s u v l r (str.++ d ds))
+    (eo::and ($sr_step (eo::concat s u) v l r)
+      ($sr_run_step c (eo::concat s c) u v l r ds)))
+ ))
+
+(program $sr_each ((rs RegLan :list) (u String) (v String) (l RegLan) (r RegLan) (c String))
+ :signature (RegLan String String RegLan RegLan) Bool
+ (
+  (($sr_each re.none u v l r) true)
+  (($sr_each (re.union (str.to_re c) rs) u v l r)
+    (eo::and ($sr_step (eo::concat c u) v l r) ($sr_each rs u v l r)))
+  (($sr_each (re.union (re.+ (str.to_re c)) rs) u v l r)
+    (eo::and ($sr_run_step c c u v l r ($str_to_flat_form v false))
+      ($sr_each rs u v l r)))
+ ))
+
+(program $sr_closed ((d RegLan :list) (x String) (a String) (b String)
+                     (l RegLan) (r RegLan) (y String))
+ :signature (RegLan String String String RegLan RegLan) Bool
+ (
+  (($sr_closed re.none x a b l r) true)
+  (($sr_closed (re.union (str.to_re y) d) x a b l r)
+    (eo::define ((u ($sr_image a x y)) (v ($sr_image b x y)))
+      (eo::and (eo::is_str y)
+        ($sr_step u v l r)
+        ($sr_each l u v l r)
+        ($sr_each r v u r l)
+        ($sr_closed d x a b l r))))
+ ))
+(define $sr_morphisms ((d RegLan) (x String) (a String) (b String))
+  ($sr_closed d x a b ($sr_cover d x a b) ($sr_cover d x b a)))
+
+(program $sr_accept ((x String) (w String) (r RegLan) (t String) (s String) (p String)
+                    (a String) (b String) (f Bool) (g Bool) (ps Bool :list))
+ :signature (Bool String Bool) Bool
+ (
+  (($sr_accept (and (str.in_re x r) ps) x (= (str.++ x w) (str.++ w x)))
+    (eo::and (eo::is_str w) ($sr_period r w)))
+  (($sr_accept (and (str.contains x s) (= a t) ps) x false)
+    ($sr_excludes x s a t))
+  (($sr_accept (and (= a t) (str.contains x s) ps) x false)
+    ($sr_excludes x s a t))
+  (($sr_accept (and (distinct
+       (str.suffixof (str.replace (str.++ x p) p "") (str.++ x p))
+       f) ps) x false) ($sr_delete (str.++ x p) p f))
+  (($sr_accept (and (str.in_re x (re.+ r)) (= a b) ps) x false)
+    ($sr_morphisms r x a b))
+  (($sr_accept (and (= a b) (str.in_re x (re.+ r)) ps) x false)
+    ($sr_morphisms r x a b))
+  ; An equal-length substitution changes the word iff the pattern occurs.
+  (($sr_accept (and (distinct
+       (str.suffixof (str.replace x p t) x)
+       (not (str.contains x p))) ps) x false)
+    (eo::and (eo::is_str p) (eo::is_str t) (eo::not (eo::eq p t))
+             (eo::eq (eo::len p) (eo::len t))))
+ ))
+
+(declare-rule string_residual ((ps Bool) (x String) (goal Bool))
+  :premise-list ps and
+  :args (x goal)
+  :requires ((($sr_accept ps x goal) true))
+  :conclusion goal)

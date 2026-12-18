@@ -31,6 +31,7 @@
 #include "smt/print_benchmark.h"
 #include "smt/solver_engine_stats.h"
 #include "theory/logic_info.h"
+#include "theory/strings/residual.h"
 #include "theory/theory_engine.h"
 
 using namespace std;
@@ -56,6 +57,8 @@ ProcessAssertions::ProcessAssertions(Env& env, SolverEngineStatistics& stats)
     : EnvObj(env),
       d_slvStats(stats),
       d_preprocessingPassContext(nullptr),
+      d_residualFacts(userContext()),
+      d_residualProofs(userContext()),
       d_simplifyAssertionsDepth(0)
 {
   d_true = nodeManager()->mkConst(true);
@@ -110,6 +113,45 @@ bool ProcessAssertions::apply(AssertionPipeline& ap)
   {
     // nothing to do
     return true;
+  }
+
+  // Before eager rewriting obscures the relation between the two streams.
+  if (options().strings.stringsResidual && !ap.isInConflict()
+      && options().base.safeMode == options::SafeMode::UNRESTRICTED
+      && !options().quantifiers.globalNegate
+      && logicInfo().isTheoryEnabled(THEORY_STRINGS))
+  {
+    // The driver supplies only the delta since the previous preprocessing
+    // call. Retain the original inputs, never a substitution or a conflict
+    // derived at a higher level. Temporary assumptions have their own level.
+    const auto* facts = &ap.ref();
+    std::vector<Node> active;
+    if (options().base.incrementalSolving)
+    {
+      // No product can use more than the existing 256-node input budget.
+      // Store at most one extra entry to signal overflow until pop.
+      for (const auto& f : ap.ref())
+      {
+        if (d_residualFacts.size() > 256) break;
+        if (f != d_true) d_residualFacts.push_back(f);
+      }
+      if (d_residualFacts.size() <= 256)
+        active.assign(d_residualFacts.begin(), d_residualFacts.end());
+      facts = &active;
+    }
+    std::unique_ptr<CDProof> pg;
+    if (ap.isProofEnabled())
+    {
+      pg.reset(new CDProof(d_env, nullptr, "StringResidualProof", false));
+    }
+    if ((pg || (!d_env.isProofProducing() && !options().smt.produceUnsatCores))
+        && !facts->empty() && strings::residualConflict(d_env, *facts, pg.get()))
+    {
+      CDProof* proof = pg.get();
+      if (pg) d_residualProofs.emplace_back(std::move(pg));
+      ap.push_back(nodeManager()->mkConst(false), false, proof);
+      return false;
+    }
   }
 
   if (options().bv.bvGaussElim)

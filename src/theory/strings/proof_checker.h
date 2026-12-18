@@ -18,6 +18,7 @@
 #include "expr/node.h"
 #include "proof/proof_checker.h"
 #include "proof/proof_node.h"
+#include "smt/env.h"
 
 namespace cvc5::internal {
 namespace theory {
@@ -27,7 +28,7 @@ namespace strings {
 class StringProofRuleChecker : public ProofRuleChecker
 {
  public:
-  StringProofRuleChecker(NodeManager* nm, uint32_t alphaCard);
+  StringProofRuleChecker(Env& env, uint32_t alphaCard);
 
   /** Register all rules owned by this rule checker in pc. */
   void registerTo(ProofChecker* pc) override;
@@ -39,6 +40,7 @@ class StringProofRuleChecker : public ProofRuleChecker
                      const std::vector<Node>& args) override;
   /** cardinality of the alphabet, which impacts certain inferences */
   uint32_t d_alphaCard;
+  Env& d_env;
 };
 
 }  // namespace strings

@@ -232,6 +232,8 @@ const char* toString(ProofRule rule)
     case ProofRule::FF_POLY_NORM: return "FF_POLY_NORM";
     case ProofRule::FF_POLY_NORM_EQ: return "FF_POLY_NORM_EQ";
     //================================================= Unknown rule
+    case ProofRule::STRING_RESIDUAL: return "STRING_RESIDUAL";
+    case ProofRule::STRING_PERIODIC: return "STRING_PERIODIC";
     case ProofRule::UNKNOWN: return "UNKNOWN";
     default: return "?";
   }

@@ -20,6 +20,7 @@
 #include "context/cdlist.h"
 #include "expr/node.h"
 #include "preprocessing/preprocessing_pass.h"
+#include "proof/proof.h"
 #include "smt/env_obj.h"
 #include "util/resource_manager.h"
 
@@ -82,6 +83,10 @@ class ProcessAssertions : protected EnvObj
   preprocessing::PreprocessingPassContext* d_preprocessingPassContext;
   /** True node */
   Node d_true;
+  /** Input facts before rewriting, rolled back with the user context. */
+  context::CDList<Node> d_residualFacts;
+  /** A preprocessing proof can be referenced until its context is popped. */
+  context::CDList<std::unique_ptr<CDProof>> d_residualProofs;
   /**
    * Map of preprocessing pass instances, mapping from names to preprocessing
    * pass instance

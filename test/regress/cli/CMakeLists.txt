@@ -2699,6 +2699,7 @@ set(regress_0_tests
   regress0/strings/replace-prefix-concat.smt2
   regress0/strings/replaceall-eval.smt2
   regress0/strings/replaceall-eval-nonliteral.smt2
+  regress0/strings/residual-incremental.smt2
   regress0/strings/rewrites-re-concat.smt2
   regress0/strings/rewrites-v2.smt2
   regress0/strings/rw_508_suffixof.smt2

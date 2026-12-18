@@ -2940,6 +2940,21 @@ enum ENUM(ProofRule)
    */
   EVALUE(FF_ONE_UNSAT),
 
+  /**
+   * Strings: closed residual graph. From the premises, conclude the Boolean
+   * goal (false or a string equation). Arguments: input variable, goal,
+   * transition certificate. Check closure and rejection of every terminal
+   * state for the premises together with the negation of the goal.
+   */
+  EVALUE(STRING_RESIDUAL),
+  /**
+   * Strings: comparison in a cyclic submonoid. The first premise negates
+   * the comparison, the other premises establish commutation of each
+   * nonconstant factor with a common nonempty word (the sole argument).
+   * Check that the length coefficients imply the comparison; conclude false.
+   */
+  EVALUE(STRING_PERIODIC),
+
   //================================================= Unknown rule
   EVALUE(UNKNOWN),
 #ifdef CVC5_API_USE_C_ENUMS

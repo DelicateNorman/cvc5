@@ -10,6 +10,14 @@ name   = "Strings Theory"
   help       = "experimental features in the theory of strings"
 
 [[option]]
+  name       = "stringsResidual"
+  category   = "expert"
+  long       = "strings-residual"
+  type       = "bool"
+  default    = "false"
+  help       = "check string constraints by bounded residual exploration before reduction"
+
+[[option]]
   name       = "stringFMF"
   category   = "regular"
   long       = "strings-fmf"

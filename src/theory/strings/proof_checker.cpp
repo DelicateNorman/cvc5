@@ -18,6 +18,7 @@
 #include "theory/strings/regexp_elim.h"
 #include "theory/strings/regexp_entail.h"
 #include "theory/strings/regexp_operation.h"
+#include "theory/strings/residual.h"
 #include "theory/strings/skolem_cache.h"
 #include "theory/strings/theory_strings_preprocess.h"
 #include "theory/strings/theory_strings_utils.h"
@@ -30,15 +31,16 @@ namespace cvc5::internal {
 namespace theory {
 namespace strings {
 
-StringProofRuleChecker::StringProofRuleChecker(NodeManager* nm,
-                                               uint32_t alphaCard)
-    : ProofRuleChecker(nm), d_alphaCard(alphaCard)
+StringProofRuleChecker::StringProofRuleChecker(Env& env, uint32_t alphaCard)
+    : ProofRuleChecker(env.getNodeManager()), d_alphaCard(alphaCard), d_env(env)
 {
 }
 
 void StringProofRuleChecker::registerTo(ProofChecker* pc)
 {
   pc->registerChecker(ProofRule::CONCAT_EQ, this);
+  pc->registerChecker(ProofRule::STRING_RESIDUAL, this);
+  pc->registerChecker(ProofRule::STRING_PERIODIC, this);
   pc->registerChecker(ProofRule::CONCAT_UNIFY, this);
   pc->registerChecker(ProofRule::CONCAT_SPLIT, this);
   pc->registerChecker(ProofRule::CONCAT_CSPLIT, this);
@@ -66,6 +68,10 @@ Node StringProofRuleChecker::checkInternal(ProofRule id,
                                            const std::vector<Node>& args)
 {
   NodeManager* nm = nodeManager();
+  if (id == ProofRule::STRING_RESIDUAL || id == ProofRule::STRING_PERIODIC)
+  {
+    return checkResidualProof(d_env, id, children, args);
+  }
   // core rules for word equations
   if (id == ProofRule::CONCAT_EQ || id == ProofRule::CONCAT_UNIFY
       || id == ProofRule::CONCAT_SPLIT || id == ProofRule::CONCAT_CSPLIT

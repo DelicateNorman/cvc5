@@ -1261,6 +1261,8 @@ libcvc5_add_sources(
   theory/strings/regexp_operation.cpp
   theory/strings/regexp_operation.h
   theory/strings/regexp_solver.cpp
+  theory/strings/residual.cpp
+  theory/strings/residual.h
   theory/strings/regexp_solver.h
   theory/strings/rewrites.cpp
   theory/strings/rewrites.h

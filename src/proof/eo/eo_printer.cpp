@@ -191,6 +191,9 @@ bool EoPrinter::isHandled(const Options& opts, const ProofNode* pfn)
     case ProofRule::EXISTS_STRING_LENGTH:
     case ProofRule::ANNOTATE:
     case ProofRule::DSL_REWRITE: return true;
+    case ProofRule::STRING_RESIDUAL:
+    case ProofRule::STRING_PERIODIC:
+      return opts.base.safeMode == options::SafeMode::UNRESTRICTED;
     case ProofRule::BV_BITBLAST_STEP:
     {
       return isHandledBitblastStep(pfn->getArguments()[0]);
@@ -1306,6 +1309,12 @@ void EoPrinter::getArgsFromProofRule(const ProofNode* pn,
   ProofRule r = pn->getRule();
   switch (r)
   {
+    case ProofRule::STRING_RESIDUAL:
+      // CPC reconstructs a semantic invariant from the terms, independently
+      // of the internal state numbering and compressed edge table.
+      args.push_back(d_tproc.convert(pargs[0]));
+      args.push_back(d_tproc.convert(pargs[1]));
+      return;
     case ProofRule::HO_CONG:
     {
       // argument is ignored

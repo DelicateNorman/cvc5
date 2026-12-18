@@ -16,6 +16,7 @@
 
 #include "expr/skolem_manager.h"
 #include "options/base_options.h"
+#include "options/proof_options.h"
 #include "options/smt_options.h"
 #include "printer/printer.h"
 #include "proof/proof.h"
@@ -40,6 +41,18 @@ std::vector<Node> UnsatCoreManager::getUnsatCore(bool isInternal)
 {
   prop::PropEngine* pe = d_slv.getPropEngine();
   Assert(pe != nullptr);
+  // In pedantic mode, do not manufacture a trusted SAT_REFUTATION
+  // over the free assumptions of a proof that is already available.
+  // Connect a clone to avoid mutating the cached propositional proof.
+  if (options().proof.proofPedantic > 0 && d_env.isSatProofProducing()
+      && options().smt.unsatCoresMode != options::UnsatCoresMode::ASSUMPTIONS)
+  {
+    auto pf = d_pfm.connectProofToAssertions(
+        pe->getProof()->clone(), d_slv.getAssertions(), ProofScopeMode::UNIFIED);
+    std::vector<Node> core;
+    getUnsatCoreInternal(pf, core, isInternal);
+    return core;
+  }
   // first get the unsat core from the prop engine
   std::vector<Node> pcore;
   pe->getUnsatCore(pcore);
