@@ -1,0 +1,33 @@
+idx,line,words,prefix_free,expected,blocks,size,stock,stock_hit,t0,old,old_hit,t1,native,native_hit,tn,new,new_hit,t2
+0,6,00 01 10 11,True,unsat,9,57,unknown,0,10.020278,unknown,0,10.01878,unsat,1,0.020367,unsat,1,0.021668
+1,12,0 1 00 11,False,sat,11,64,unknown,0,10.027775,unknown,0,10.018711,unknown,0,10.030732,unknown,0,10.016036
+2,18,0 10 110 111,True,unsat,9,67,unknown,0,10.031344,unknown,0,10.022453,unsat,1,0.018455,unsat,1,0.01858
+3,24,0 01 011 0111,False,unsat,12,118,unknown,0,10.01858,unknown,0,10.017235,unsat,1,0.031893,unsat,1,0.02956
+4,30,0 01 11,False,unsat,8,48,unknown,0,10.017865,unknown,0,10.017515,unsat,1,0.65915,unsat,1,0.576247
+5,36,0 01 10,False,sat,8,46,unknown,0,10.017865,unknown,0,10.018762,unknown,0,10.016045,unknown,0,10.017707
+6,42,0 010 01 10,False,sat,12,90,unknown,0,10.031721,unknown,0,10.017308,unknown,0,10.022185,unknown,0,10.042325
+7,48,10 00 11 110,False,unsat,10,75,unknown,0,10.026419,unknown,0,10.017584,unsat,1,0.173728,unsat,1,0.10612
+8,54,1 011 01110 1110 10011,False,sat,14,186,unknown,0,10.016506,unknown,0,10.018145,unknown,0,10.018447,unknown,0,10.016458
+9,60,0 01 110,False,unsat,8,54,unknown,0,10.01869,unknown,0,10.029258,unsat,1,0.846238,unsat,1,0.746905
+10,66,0 00,False,sat,6,27,unknown,0,10.020184,unknown,0,10.020993,unknown,0,10.017748,unknown,0,10.018578
+11,72,0 01,False,unsat,6,32,unknown,0,10.018841,unknown,0,10.017742,unsat,1,0.021634,unsat,1,0.02133
+12,78,0011 011 11 1110,False,unsat,10,111,unknown,0,10.031771,unknown,0,10.017239,unsat,1,1.433956,unsat,1,1.344826
+13,84,01 10 011 110,False,sat,10,84,unknown,0,10.021762,unknown,0,10.018547,unknown,0,10.016673,unknown,0,10.01707
+14,90,1 100000 00,False,unsat,8,81,unknown,0,10.017817,unknown,0,10.02296,unsat,1,0.238734,unsat,1,0.145553
+15,96,01 1001 1011 111 1110,False,sat,12,137,unknown,0,10.021922,unknown,0,10.016086,unknown,0,10.015407,unknown,0,10.015232
+16,102,101 00111 0100 1,False,sat,10,107,unknown,0,10.023945,unknown,0,10.020631,unknown,0,10.017527,unknown,0,10.015691
+17,108,01 01,False,sat,4,22,unknown,0,10.03407,unknown,1,10.019191,unknown,0,10.019472,unknown,0,10.027263
+18,114,0 0 11,False,sat,6,30,unknown,0,10.023264,unknown,0,10.018575,unknown,0,10.027942,unknown,0,10.015645
+19,120,000 001 01 1,True,unsat,9,61,unknown,0,10.017773,unknown,0,10.016181,unsat,1,0.020502,unsat,1,0.020383
+20,126,000 010 01 1,False,sat,10,71,unknown,0,10.020685,unknown,0,10.018099,unknown,0,10.018853,unknown,0,10.021997
+21,132,0 10 11,True,unsat,7,37,unknown,0,10.01892,unknown,0,10.014992,unsat,1,0.017369,unsat,1,0.017453
+22,138,00 01,True,unsat,5,27,unknown,0,10.030131,unknown,0,10.01825,unsat,1,0.016397,unsat,1,0.015806
+23,144,0 1 20 21 22,True,unsat,11,69,unknown,0,10.027455,unknown,0,10.018074,unsat,1,0.021612,unsat,1,0.020032
+24,151,0 1 2 3,True,unsat,9,37,unknown,0,10.019887,unknown,0,10.026189,unsat,1,0.02048,unsat,1,0.019794
+25,158,00 01 10,True,unsat,7,41,unknown,0,10.018882,unknown,0,10.015362,unsat,1,0.01666,unsat,1,0.018199
+26,164,0 100 101 110 111,True,unsat,11,95,unknown,0,10.022895,unknown,0,10.016432,unsat,1,0.020376,unsat,1,0.020886
+27,170,0 1 20 21,True,unsat,9,49,unknown,0,10.019005,unknown,0,10.014452,unsat,1,0.019006,unsat,1,0.017965
+28,177,,True,unsat,1,1,unknown,0,10.04464,unknown,0,10.115783,unknown,0,10.056614,unknown,0,10.039781
+29,183,011,True,unsat,3,23,unknown,0,10.020665,unknown,1,10.047155,unsat,1,0.014207,unsat,1,0.014296
+30,189,0 00 01 1,False,sat,11,62,unknown,0,10.017238,unknown,0,10.024873,unknown,0,10.017009,unknown,0,10.014847
+31,195,0,True,unsat,3,7,unknown,0,10.020998,unknown,1,10.022253,unsat,1,0.015458,unsat,1,0.013683

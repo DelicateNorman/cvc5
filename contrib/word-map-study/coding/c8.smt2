@@ -1,0 +1,6 @@
+; komm test_code_properties.py:54
+(set-logic QF_S)
+(declare-const x String)
+(assert (str.in_re x (re.+ (re.union (str.to_re "a") (str.to_re "b") (str.to_re "c") (str.to_re "d") (str.to_re "e") (str.to_re "f") (str.to_re "g") (str.to_re "h") (str.to_re "i") (str.to_re "j") (str.to_re "k") (str.to_re "l") (str.to_re "m") (str.to_re "n")))))
+(assert (= (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all x "a" "0") "b" "0110") "c" "") "d" "01001100110") "e" "") "f" "010011001100110010") "g" "") "h" "011001100110010") "i" "") "j" "011001001001100110") "k" "") "l" "111") "m" "111") "n" "111") (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all (str.replace_all x "a" "") "b" "") "c" "1100") "d" "") "e" "10011001100") "f" "") "g" "100110011001100100") "h" "") "i" "110011001100100") "j" "") "k" "110010010011001100") "l" "111011001100100") "m" "111010010011001100") "n" "11101100100")))
+(check-sat)

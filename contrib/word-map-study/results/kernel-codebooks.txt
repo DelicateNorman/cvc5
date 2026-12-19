@@ -1,0 +1,37 @@
+Book0.lean 0 'uniquely_decodable_0' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book11.lean 0 'uniquely_decodable_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book12.lean 0 'uniquely_decodable_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book14.lean 0 'uniquely_decodable_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book19.lean 0 'uniquely_decodable_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book2.lean 0 'uniquely_decodable_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book21.lean 0 'uniquely_decodable_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book22.lean 0 'uniquely_decodable_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book23.lean 0 'uniquely_decodable_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book24.lean 0 'uniquely_decodable_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book25.lean 0 'uniquely_decodable_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book26.lean 0 'uniquely_decodable_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book27.lean 0 'uniquely_decodable_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book29.lean 0 'uniquely_decodable_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book3.lean 0 'uniquely_decodable_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book31.lean 0 'uniquely_decodable_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book4.lean 0 'uniquely_decodable_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book7.lean 0 'uniquely_decodable_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Book9.lean 0 'uniquely_decodable_9' depends on axioms: [propext, Classical.choice, Quot.sound]

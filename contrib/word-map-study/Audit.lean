@@ -1,0 +1,2 @@
+import Cpc.Proofs.Rules.Re_map_conflict
+#print axioms cmd_step_re_map_conflict_properties
